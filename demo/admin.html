@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>极客运维 - 大学生装电脑上门服务</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            font-family: 'Noto Sans SC', sans-serif;
+            padding: 20px;
+        }
+        
+        .business-card {
+            width: 350px;
+            height: 200px;
+            perspective: 1000px;
+            margin: 20px;
+        }
+        
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        
+        .business-card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-front {
+            background: linear-gradient(to right, #f8f9fa 30%, #ffffff 30%);
+            padding: 15px;
+            display: flex;
+        }
+        
+        .card-back {
+            background-color: white;
+            transform: rotateY(180deg);
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .visual-area {
+            width: 30%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding-right: 10px;
+        }
+        
+        .info-area {
+            width: 70%;
+            padding-left: 15px;
+            border-left: 1px dashed #2980b9;
+        }
+        
+        .brand-name {
+            font-weight: 700;
+            font-size: 18px;
+            color: #2980b9;
+            margin-bottom: 5px;
+        }
+        
+        .computer-outline {
+            width: 80px;
+            height: 70px;
+            position: relative;
+            margin: 10px 0;
+        }
+        
+        .computer-body {
+            width: 70px;
+            height: 60px;
+            /* border: 2px solid #2980b9; */
+            /* border-radius: 5px; */
+            position: relative;
+        }
+		img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		}
+        /* .computer-body-wx {
+			position: absolute;
+			width: 100px;
+			height: 100px;
+			border: 1px #2980B9;
+			max-width: ;
+			height: auto;
+		} */
+        /* .gpu-slot, .usb-port {
+            position: absolute;
+            background-color: #2980b9;
+        }
+        
+        .gpu-slot {
+            width: 25px;
+            height: 5px;
+            top: 15px;
+            left: 5px;
+        }
+        
+        .usb-port {
+            width: 8px;
+            height: 3px;
+            bottom: 10px;
+            left: 15px;
+        } */
+        
+        .signal {
+            position: absolute;
+            right: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .signal-dot {
+            width: 4px;
+            height: 4px;
+            background-color: #2980b9;
+            border-radius: 50%;
+            margin: 3px 0;
+            opacity: 0.7;
+        }
+        
+        .signal-dot:nth-child(2) {
+            margin-left: 3px;
+        }
+        
+        .signal-dot:nth-child(3) {
+            margin-left: 6px;
+        }
+        
+        .student-tag {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-family: cursive;
+            color: #6c757d;
+            font-size: 12px;
+            transform: rotate(180deg);
+            margin-top: 10px;
+        }
+        
+        .services {
+            margin-bottom: 10px;
+        }
+        
+        .service-item {
+            font-size: 11px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .service-icon {
+            margin-right: 5px;
+            font-size: 12px;
+        }
+        
+        .coverage {
+            font-size: 10px;
+            color: #6c757d;
+            margin-bottom: 10px;
+        }
+        
+        .contact {
+            background-color: #f8f9fa;
+            padding: 8px;
+            border-radius: 5px;
+            font-size: 11px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        
+        .contact-icon {
+            margin-right: 5px;
+            font-size: 12px;
+        }
+        
+        .back-top {
+            flex: 60%;
+            padding-bottom: 10px;
+        }
+        
+        .back-bottom {
+            flex: 40%;
+            border-top: 1px dashed #e0e0e0;
+            padding-top: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .trust-items {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .trust-item {
+            display: flex;
+            align-items: center;
+            font-size: 11px;
+        }
+        
+        .trust-icon {
+            margin-right: 8px;
+            font-size: 12px;
+        }
+        
+        .slogan {
+            font-family: cursive;
+            color: #2980b9;
+            text-align: center;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+        
+        .discount {
+            font-size: 10px;
+            color: #6c757d;
+            align-self: flex-end;
+            margin-top: 5px;
+        }
+        
+        .campus-icons {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            opacity: 0.1;
+        }
+        
+        .building, .stadium {
+            stroke: #6c757d;
+            fill: none;
+            stroke-width: 1;
+        }
+        
+        .mini-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            justify-content: center;
+        }
+        
+        .mini-icon {
+            font-size: 10px;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="business-card">
+        <div class="card-inner">
+            <div class="card-front">
+                <div class="visual-area">
+                    <div class="brand-name">极客运维</div>
+                    <div class="computer-outline">
+                        <div class="computer-body">
+							<div class="computer-body-wx">
+								<img src="./images/于飞微信(1).png" > 
+							</div>
+							<!-- <img src="file:///C:/Users/Wayne/Desktop/于飞微信(1).png" >
+                            <!-- <div class="gpu-slot"></div>
+                            <!-- <div class="usb-port"></div> -->
+                        </div>
+                        <div class="signal">
+                            <div class="signal-dot"></div>
+                            <div class="signal-dot"></div>
+                            <div class="signal-dot"></div>
+                        </div>
+                    </div>
+                    <div class="student-tag">大学生创业</div>
+                </div>
+                <div class="info-area">
+                    <div class="services">
+                        <div class="service-item">
+                            <span class="service-icon">🔧</span> 上门服务：电脑主机组装、硬件调试
+                        </div>
+                        <div class="service-item">
+                            <span class="service-icon">💻</span> 远程服务：系统安装、驱动适配、软件故障修复
+                        </div>
+                    </div>
+                    <div class="coverage">
+                        服务范围：河北能源职业技术学院及周边20公里 / 远程全国可接
+                    </div>
+                    <div class="contact">
+                        <div class="contact-item">
+                            <span class="contact-icon">📱</span> 电话/微信：177-5230-2146
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">💬</span> QQ：2543575054
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-back">
+                <div class="back-top">
+                    <div class="trust-items">
+                        <div class="trust-item">
+                            <span class="trust-icon">📚</span> 计算机专业在读，实测100+装机方案
+                        </div>
+                        <div class="trust-item">
+                            <span class="trust-icon">⏰</span> 上门24小时内响应，远程1小时内接单
+                        </div>
+                        <div class="trust-item">
+                            <span class="trust-icon">🆓</span> 装机后7天免费调试，远程服务3天售后
+                        </div>
+                    </div>
+                    <div class="mini-icons">
+                        <div class="mini-icon">🔧</div>
+                        <div class="mini-icon">📶</div>
+                        <div class="mini-icon">🔧</div>
+                        <div class="mini-icon">📶</div>
+						<div class="mini-icon">🔧</div>
+						<div class="mini-icon">📶</div>
+						<div class="mini-icon">🔧</div>
+						<div class="mini-icon">📶</div>
+						<div class="mini-icon">🔧</div>
+                    </div>
+                </div>
+                <div class="back-bottom">
+                    <div class="slogan">用课堂学的技术，解决你的电脑难题</div>
+                    <div class="discount">学生优惠 · 首单减10元</div>
+                </div>
+                
+                <svg class="campus-icons" width="80" height="40" viewBox="0 0 80 40">
+                    <path class="building" d="M10,20 L10,10 L15,10 L15,5 L25,5 L25,10 L30,10 L30,20 L10,20 Z M12,12 L13,12 L13,18 L12,18 L12,12 Z M17,12 L18,12 L18,18 L17,18 L17,12 Z M22,12 L23,12 L23,18 L22,18 L22,12 Z M27,12 L28,12 L28,18 L27,18 L27,12 Z"/>
+                    <path class="stadium" d="M50,20 C55,15 65,15 70,20 C65,25 55,25 50,20 Z M50,20 L50,30 L70,30 L70,20"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
